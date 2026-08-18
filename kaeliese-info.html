@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaeliese | My S!te</title>
+    <style>
+        /* CSS Reset & Variables */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --main-bg: #e6e6e6;
+            --box-bg: #ffffff;
+            --border-color: #000000;
+            --text-color: #000000;
+            --font-main: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            /* White background with animated soft-black drawn stars and dots */
+            background-color: #ffffff;
+            background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cg stroke='%23666666' stroke-width='1.2' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M40,40 l4,10 l10,2 l-8,8 l2,10 l-8,-5 l-8,5 l2,-10 l-8,-8 l10,-2 Z'/%3E%3Cpath d='M200,100 l3,7 l8,1 l-6,6 l2,8 l-7,-4 l-7,4 l2,-8 l-6,-6 l8,-1 Z'/%3E%3Cpath d='M100,200 l5,12 l12,2 l-9,9 l2,11 l-10,-6 l-10,6 l2,-11 l-9,-9 l12,-2 Z'/%3E%3Cpath d='M260,240 l3,7 l8,1 l-6,6 l2,8 l-7,-4 l-7,4 l2,-8 l-6,-6 l8,-1 Z'/%3E%3Cpath d='M150,10 l2,4 l5,1 l-4,4 l1,5 l-4,-3 l-4,3 l1,-5 l-4,-4 l5,-1 Z'/%3E%3C/g%3E%3Cg fill='%23666666'%3E%3Ccircle cx='80' cy='60' r='1.2'/%3E%3Ccircle cx='88' cy='55' r='0.8'/%3E%3Ccircle cx='92' cy='65' r='1.2'/%3E%3Ccircle cx='75' cy='70' r='0.8'/%3E%3Ccircle cx='160' cy='150' r='1.2'/%3E%3Ccircle cx='150' cy='155' r='0.8'/%3E%3Ccircle cx='155' cy='140' r='0.8'/%3E%3Ccircle cx='270' cy='80' r='1.2'/%3E%3Ccircle cx='280' cy='85' r='0.8'/%3E%3Ccircle cx='275' cy='95' r='0.8'/%3E%3Ccircle cx='130' cy='270' r='1.2'/%3E%3Ccircle cx='140' cy='275' r='0.8'/%3E%3Ccircle cx='135' cy='260' r='0.8'/%3E%3Ccircle cx='20' cy='180' r='1'/%3E%3Ccircle cx='25' cy='185' r='0.8'/%3E%3Ccircle cx='15' cy='190' r='1'/%3E%3C/g%3E%3C/svg%3E");
+            animation: drift 60s linear infinite;
+            
+            color: var(--text-color);
+            font-family: var(--font-main);
+            font-size: 11px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 10px;
+        }
+
+        /* Seamless background animation */
+        @keyframes drift {
+            from { background-position: 0 0; }
+            to { background-position: -600px 600px; }
+        }
+
+        .wrapper {
+            width: 100%;
+            max-width: 650px;
+        }
+
+        /* Folder Tab Header */
+        .folder-tab {
+            background: var(--border-color);
+            color: #fff;
+            display: inline-block;
+            padding: 5px 25px 5px 15px;
+            font-weight: 800;
+            font-size: 14px;
+            text-transform: uppercase;
+            clip-path: polygon(0 0, 80% 0, 100% 100%, 0% 100%);
+            margin-bottom: -2px;
+            position: relative;
+            z-index: 2;
+            width: 160px;
+            letter-spacing: 1px;
+        }
+
+        /* Main Container */
+        .main-container {
+            border: 3px solid var(--border-color);
+            background: var(--main-bg);
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.1);
+        }
+
+        /* Top Header */
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--border-color);
+            padding: 12px 15px;
+            background: #d4d4d4;
+        }
+
+        .top-header h1 {
+            font-size: 22px;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        .header-marquee {
+            border: 2px solid var(--border-color);
+            background: var(--box-bg);
+            border-radius: 20px;
+            padding: 5px 15px;
+            width: 65%;
+            font-size: 12px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        /* Navigation Bar */
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 15px;
+            border-bottom: 3px solid var(--border-color);
+            background: var(--main-bg);
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .nav-icons span {
+            cursor: pointer;
+            font-size: 16px;
+            margin-right: 10px;
+            user-select: none;
+        }
+
+        .nav-icons span:hover {
+            color: #555;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .nav-links span {
+            cursor: pointer;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-transform: uppercase;
+        }
+
+        .nav-links span:hover, .nav-links span.active {
+            background: var(--border-color);
+            color: #fff;
+            text-decoration: none;
+            padding: 0 4px;
+        }
+
+        /* Main Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            background: var(--box-bg);
+            min-height: 500px;
+        }
+
+        /* Left Column (Profile) */
+        .col-left {
+            border-right: 3px solid var(--border-color);
+            padding: 15px;
+            text-align: center;
+            background: var(--main-bg);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .avatar {
+            width: 100%;
+            aspect-ratio: 1;
+            border: 3px solid var(--border-color);
+            background: var(--box-bg);
+            object-fit: cover;
+            background-image: url('https://i.pinimg.com/736x/36/2e/71/362e71910011b9a4778f1bed1d3f08ad.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .name-title {
+            font-size: 26px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            margin-top: -5px;
+            text-transform: uppercase;
+        }
+
+        .pronouns-box {
+            font-size: 11px;
+            line-height: 1.5;
+            font-weight: bold;
+        }
+
+        .highlight-text {
+            background: var(--border-color);
+            color: #fff;
+            padding: 0 4px;
+        }
+
+        .links-divider {
+            border-top: 1px dashed var(--border-color);
+            border-bottom: 1px dashed var(--border-color);
+            padding: 10px 0;
+            margin: 5px 0;
+            font-weight: bold;
+            text-transform: lowercase;
+        }
+
+        .social-links a, .social-links div {
+            display: block;
+            color: var(--text-color);
+            text-decoration: none;
+            margin-bottom: 4px;
+        }
+
+        .social-links a:hover {
+            text-decoration: underline;
+        }
+
+        .ults-box {
+            text-align: left;
+            font-size: 10px;
+            font-weight: bold;
+            line-height: 1.6;
+        }
+
+        .ults-title {
+            font-size: 18px;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        /* Right Column (Dynamic Content) */
+        .col-right {
+            padding: 15px;
+            background: #f4f4f4;
+            position: relative;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        /* Scrollbar Styling */
+        .col-right::-webkit-scrollbar { width: 8px; }
+        .col-right::-webkit-scrollbar-track { background: #e6e6e6; border-left: 2px solid #000; }
+        .col-right::-webkit-scrollbar-thumb { background: #000; }
+
+        .page {
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .page.active {
+            display: flex;
+        }
+
+        /* Content Boxes */
+        .box {
+            border: 2px solid var(--border-color);
+            background: var(--box-bg);
+            padding: 10px;
+            font-size: 11px;
+            line-height: 1.4;
+        }
+
+        .box-title {
+            font-weight: 900;
+            font-size: 15px;
+            text-transform: uppercase;
+            text-align: center;
+            margin-bottom: 6px;
+        }
+
+        .box p {
+            margin-bottom: 8px;
+        }
+
+        .box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .list-comma {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: center;
+            margin-top: 5px;
+        }
+
+        .list-comma b {
+            background: #e6e6e6;
+            padding: 4px 6px;
+            font-weight: bold;
+            border: 1px solid #000;
+            border-radius: 2px;
+            font-size: 10px;
+            text-transform: uppercase;
+            box-shadow: 1px 1px 0px rgba(0,0,0,1);
+            transition: all 0.2s ease;
+        }
+
+        .list-comma b:hover {
+            transform: translateY(-1px);
+            box-shadow: 2px 2px 0px rgba(0,0,0,1);
+        }
+
+        .divider-chain {
+            text-align: center;
+            letter-spacing: 2px;
+            font-weight: bold;
+            margin: 5px 0;
+            color: #555;
+        }
+
+        /* Lists */
+        ul {
+            padding-left: 15px;
+            margin-top: 5px;
+        }
+        
+        ul li {
+            margin-bottom: 4px;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <div class="folder-tab">WEB ガマー</div>
+    
+    <div class="main-container">
+        
+        <div class="top-header">
+            <h1>MY S!TE</h1>
+            <div class="header-marquee">
+                <span>🌐</span>
+                <marquee scrollamount="4">usually somewhere between a game, a new project, and an unhealthy attachment to fictional characters.</marquee>
+            </div>
+        </div>
+
+        <div class="nav-bar">
+            <div class="nav-icons">
+                <span onclick="switchTab('back')">❮</span>
+                <span onclick="switchTab('fwd')">❯</span>
+                <span onclick="location.reload()">🔄</span>
+            </div>
+            <div class="nav-links">
+                <span class="nav-btn active" onclick="openPage('about')">ABOUT!</span>
+                <span class="nav-btn" onclick="openPage('games')">GAMES!</span>
+                <span class="nav-btn" onclick="openPage('dev')">DEV!</span>
+                <span class="nav-btn" onclick="openPage('dni')">DNI!</span>
+            </div>
+        </div>
+
+        <div class="content-grid">
+            
+            <!-- LEFT PROFILE COLUMN -->
+            <div class="col-left">
+                <div class="avatar"></div>
+                
+                <div>
+                    <div class="name-title">KAELIESE!</div>
+                    <div class="pronouns-box">
+                        04' liner, she/her<br>
+                        pisces, <span class="highlight-text">INFP</span>, bisexual<br>
+                        gamer & dev. human lol
+                    </div>
+                </div>
+
+                <div class="links-divider">
+                    links<br>
+                    <div class="social-links" style="font-weight: normal; margin-top:5px;">
+                        <a href="https://www.instagram.com/kaeliese/" target="_blank">ig: kaeliese</a>
+                        <a href="https://x.com/kaeliese" target="_blank">twitter/x: @kaeliese</a>
+                        <div>discord: @kayelli. (with dot at the end)</div>
+                        <div>steam: kaeliese27</div>
+                    </div>
+                </div>
+
+                <div class="ults-box">
+                    <div class="ults-title">PLUG-INS!</div>
+                    디지털 <b>DIGITAL DIARY</b> <br><a href="https://www.instagram.com/xlnstsya/" target="_blank" style="color:var(--text-color); text-decoration:underline; font-weight:normal;">@xilenstsya</a><br><br>
+                    개발 <b>DEV GMAIL</b> <br><span style="font-weight:normal;">slateworks.dev@gmail.com</span><br>
+                </div>
+            </div>
+
+            <!-- RIGHT CONTENT COLUMN -->
+            <div class="col-right">
+                
+                <!-- PAGE: ABOUT -->
+                <div id="page-about" class="page active">
+                    <div class="box">
+                        <div class="box-title">INTRO!</div>
+                        <p>hi, i'm kaeliese!</p>
+                        <p>i've had many online names over the years — elixiriana, xilenstsya, yzevidien + more. but i mainly go by kaeliese or kayelli.</p>
+                        <p>welcome to my little corner of the internet — a collection of the games i play, my profiles, favorites, uids, and whatever else i feel like adding.</p>
+                    </div>
+
+                    <div class="box">
+                        <div class="box-title">LIKES & INTERESTS!</div>
+                        <div class="list-comma">
+                            <b>games</b> <b>anime</b> <b>yuri</b> <b>coding</b> <b>music</b> <b>manhwa/manhua</b> <b>art (mostly paintings)</b> <b>photos</b> <b>matcha</b> <b>psychological books</b> <b>visual novels</b> <b>graphic designs</b> <b>kpop</b>
+                        </div>
+                    </div>
+
+                    <div class="divider-chain">⛓ ⛓ ⛓ ⛓ ⛓ ⛓ ⛓ ⛓ ⛓ ⛓ ⛓ ⛓ ⛓ ⛓</div>
+
+                    <div class="box">
+                        <div class="box-title">// DM ME</div>
+                        <p>got a question, wanna talk, wanna be friends or just wanna say hi? feel free to dm me on any of my socials!</p>
+                        <p>you can ask me about games, characters, projects, music, or literally anything you're curious about.</p>
+                        <p>also feel free to send game recommendations, suggestions, or tell me what you'd like to see me make! i'm always open to new ideas.</p>
+                    </div>
+
+                    <div class="box">
+                        <div class="box-title">// NOTE</div>
+                        <p>content, links, and layouts may change from time to time.</p>
+                        <p>i follow and unfollow whoever i want on my accounts. my following list isn't an indication of who i support, know personally, or interact with regularly.</p>
+                        <p>i may also mute, block, remove, or restrict accounts at my own discretion — please don't take it personally.</p>
+                        <p>this site is still under construction so i'll post, change, remove, or update things whenever i want. some information may become outdated over time.</p>
+                        <p>please don't repost, copy, or use my personal content without permission.</p>
+                    </div>
+                </div>
+
+                <!-- PAGE: GAMES -->
+                <div id="page-games" class="page">
+                    <div class="grid-2">
+                        <div class="box">
+                            <div class="box-title">FAV CHARS!</div>
+                            mafuyu asahina, raiden ei, albedo, evernight, march 7th, fischl, kanade yoisaki, arlecchino
+                        </div>
+                        <div class="box">
+                            <div class="box-title">ACTIVELY PLAYING</div>
+                            genshin impact, honkai: star rail, valorant, project sekai, roblox, forza horizon 5
+                        </div>
+                    </div>
+
+                    <div class="box">
+                        <div class="box-title">GAME INFOS!</div>
+                        <p><b>GENSHIN IMPACT</b> [ active ]<br>
+                        main :: arlecchino & sandrone | AR :: 60 | UID :: 819867385</p>
+                        <hr style="border: 0; border-bottom: 1px dashed #000; margin: 6px 0;">
+                        
+                        <p><b>HONKAI: STAR RAIL</b> [ active ]<br>
+                        main :: evernight & cyrene | Lvl :: 70 | UID :: xxxxxxxxx</p>
+                        <hr style="border: 0; border-bottom: 1px dashed #000; margin: 6px 0;">
+
+                        <p><b>VALORANT</b> [ active ]<br>
+                        main :: iso & sage | Rank :: bronze 1 lol | IGN :: hsyilens #OwO</p>
+                        <hr style="border: 0; border-bottom: 1px dashed #000; margin: 6px 0;">
+
+                        <p><b>PROJECT SEKAI</b> [ seasonal - niigo updates ]<br>
+                        game name :: mafuyu's aquarium | UID :: xxxxxxxxx</p>
+                        <hr style="border: 0; border-bottom: 1px dashed #000; margin: 6px 0;">
+
+                        <p><b>ROBLOX</b> [ active ]<br>
+                        display :: kaeliese | user :: @elixiriana</p>
+                    </div>
+
+                    <div class="box">
+                        <div class="box-title">OTHER/INACTIVE!</div>
+                        <p><b>Neverness to Everness:</b> inactive | main: hathorn | uid: xxxxxxxxx</p>
+                        <p><b>Wuthering Waves:</b> inactive | main: changli | uid: xxxxxxxxx</p>
+                    </div>
+
+                    <div class="box">
+                        <div class="box-title">SOMETIMES / USED TO PLAY</div>
+                        <p>honkai impact 3rd, NTE, wuwa, infinity nikki, ZZZ, cyberpunk 2077, tekken 7, sims 4, need for speed heat, mobile legends, ddlc, call of duty mobile, overwatch, danganronpa, needy streamer overload, apex legends, punishing gray raven</p>
+                    </div>
+
+                    <div class="box" style="background:#000; color:#fff;">
+                        <div class="box-title" style="border-bottom-color:#fff;">SWITCH GAMES</div>
+                        <p>tomodachi life, persona 5 royale, need for speed hot pursuit, stardew valley, mortal kombat, grand theft auto trilogy</p>
+                    </div>
+                </div>
+
+                <!-- PAGE: DEV -->
+                <div id="page-dev" class="page">
+                    <div class="box">
+                        <div class="box-title">DEV.EXE</div>
+                        <p><b>I code stuffs like:</b> visual novel, working systems, websites, android app, ios app (once), and niche sites.</p>
+                        <p><b>Trying to learn:</b> unity and godot.</p>
+                    </div>
+
+                    <div class="box">
+                        <div class="box-title">CURRENTLY WORKING ON</div>
+                        <p>⌗ <b>NEXORIA</b><br>
+                        game / visual novel / otome<br>
+                        status :: planning</p>
+                        <br>
+                        <p>⌗ <b>ACL</b><br>
+                        game / visual novel / yuri<br>
+                        status :: development</p>
+                    </div>
+
+                    <div class="divider-chain">⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙ ⚙</div>
+
+                    <div class="box" style="background: #d4d4d4;">
+                        <div class="box-title">SETUP INFOS</div>
+                        <ul>
+                            <li>ryzen 7 5700x</li>
+                            <li>rtx 5060</li>
+                            <li>32gb ram</li>
+                            <li>b550m w/ wifi</li>
+                            <li>750w</li>
+                            <li>200hz and 100hz monitor</li>
+                            <li>aula s75 pro keeb</li>
+                            <li>attack shark x11</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- PAGE: DNI -->
+                <div id="page-dni" class="page">
+                    <div class="box" style="border: 3px solid #000;">
+                        <div class="box-title">/// DNI CRITERIA</div>
+                        <p style="font-weight: bold; margin-bottom: 10px;">please don't interact if you're:</p>
+                        <ul>
+                            <li>lgbtphobic / homophobic / transphobic</li>
+                            <li>racist or discriminatory</li>
+                            <li>sexist / misogynistic</li>
+                            <li>ableist</li>
+                            <li>a proshipper / supporter of problematic content</li>
+                            <li>a bigot or generally hateful</li>
+                            <li>a bully / harasser</li>
+                            <li>a groomer / predator</li>
+                            <li>a zoophile</li>
+                            <li>a pedophile / supporter of pedophilia</li>
+                            <li>a supporter of incest</li>
+                            <li>a fetishist who makes others uncomfortable</li>
+                            <li>a toxic shipper / obsessive stan</li>
+                            <li>someone who constantly starts unnecessary drama</li>
+                            <li>someone who disrespects boundaries</li>
+                            <li>someone who steals / reposts / claims other people's work</li>
+                            <li>someone who uses slurs or hateful language casually</li>
+                            <li>someone who intentionally makes others uncomfortable</li>
+                        </ul>
+                    </div>
+                    <div class="divider-chain">✖ ✖ ✖ ✖ ✖ ✖ ✖ ✖ ✖ ✖ ✖</div>
+                </div>
+
+            </div>
+        </div>
+        <div style="text-align: center; padding: 5px; font-size: 9px; color: #555;">( Made with Code )</div>
+    </div>
+</div>
+
+<script>
+    const pages = ['about', 'games', 'dev', 'dni'];
+    let currentIndex = 0;
+
+    function openPage(pageId) {
+        // Hide all pages
+        document.querySelectorAll('.page').forEach(page => {
+            page.classList.remove('active');
+        });
+        // Remove active state from nav buttons
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        
+        // Show target page
+        document.getElementById('page-' + pageId).classList.add('active');
+        
+        // Find button and add active class
+        const btns = document.querySelectorAll('.nav-btn');
+        currentIndex = pages.indexOf(pageId);
+        btns[currentIndex].classList.add('active');
+        
+        // Scroll right column back to top
+        document.querySelector('.col-right').scrollTop = 0;
+    }
+
+    function switchTab(direction) {
+        if (direction === 'fwd') {
+            currentIndex = (currentIndex + 1) % pages.length;
+        } else if (direction === 'back') {
+            currentIndex = (currentIndex - 1 + pages.length) % pages.length;
+        }
+        openPage(pages[currentIndex]);
+    }
+</script>
+
+</body>
+</html>
